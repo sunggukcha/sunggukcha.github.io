@@ -154,6 +154,34 @@ summary::-webkit-details-marker {
     }
 }
 
+/* CV Publications */
+.cv-page .publications {
+    counter-reset: conference journal preprint;
+    list-style: none;
+    padding-left: 2.75em;
+}
+
+.publications > li::before {
+    float: left;
+    margin-left: -2.75em;
+    font-weight: bold;
+}
+
+.publications > .conference::before {
+    counter-increment: conference;
+    content: "[C" counter(conference) "]";
+}
+
+.publications > .journal::before {
+    counter-increment: journal;
+    content: "[J" counter(journal) "]";
+}
+
+.publications > .preprint::before {
+    counter-increment: preprint;
+    content: "[P" counter(preprint) "]";
+}
+
 /* Print Styles */
 @media print {
     @page {
