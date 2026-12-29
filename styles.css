@@ -156,7 +156,8 @@ summary::-webkit-details-marker {
 
 /* CV Publications */
 .cv-page .publications {
-    counter-reset: conference journal preprint;
+    /* For PDF and no-script rendering, start at each total plus one. */
+    counter-reset: conference 4 journal 2 preprint 8;
     list-style: none;
     padding-left: 2.75em;
 }
@@ -168,17 +169,17 @@ summary::-webkit-details-marker {
 }
 
 .publications > .conference::before {
-    counter-increment: conference;
+    counter-increment: conference -1;
     content: "[C" counter(conference) "]";
 }
 
 .publications > .journal::before {
-    counter-increment: journal;
+    counter-increment: journal -1;
     content: "[J" counter(journal) "]";
 }
 
 .publications > .preprint::before {
-    counter-increment: preprint;
+    counter-increment: preprint -1;
     content: "[P" counter(preprint) "]";
 }
 

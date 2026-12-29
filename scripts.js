@@ -34,3 +34,14 @@ document.addEventListener('DOMContentLoaded', function() {
         move('pages/home.html');
     }
 });
+
+// Publications are newest first. CSS decrements each counter before displaying it.
+document.addEventListener('DOMContentLoaded', function() {
+    const list = document.querySelector('.cv-page .publications');
+    if (!list) return;
+
+    list.style.counterReset = ['conference', 'journal', 'preprint'].map(type => {
+        const count = list.querySelectorAll(`:scope > .${type}`).length;
+        return `${type} ${count + 1}`;
+    }).join(' ');
+});
