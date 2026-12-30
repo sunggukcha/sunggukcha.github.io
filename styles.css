@@ -157,7 +157,7 @@ summary::-webkit-details-marker {
 /* CV Publications */
 .cv-page .publications {
     /* For PDF and no-script rendering, start at each total plus one. */
-    counter-reset: conference 4 journal 2 preprint 8;
+    counter-reset: conference 4 journal 2 preprint 9;
     list-style: none;
     padding-left: 2.75em;
 }
